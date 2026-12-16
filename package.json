@@ -18,10 +18,10 @@
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
-    "@types/node": "^24.19.4",
-    "tsx": "^4.23.15",
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
@@ -30,6 +30,7 @@
   },
   "overrides": {
     "glob": "^14.0.3",
-    "@trickfilm400/rollup-plugin-off-main-thread": "^4.0.0"
+    "@trickfilm400/rollup-plugin-off-main-thread": "^4.0.0",
+    "node-html-parser": "^9.0.22"
   }
 }
