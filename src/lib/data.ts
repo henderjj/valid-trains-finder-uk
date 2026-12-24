@@ -4,7 +4,9 @@ import { faresBetween, type FareFile, type FareOption, type FaresMeta, type Rest
 import { Routeing, type PermittedRoutes, type RouteingData } from './routeing.ts';
 import type { DataMeta, DayFile, Station } from './timetable.ts';
 
-const base = `${import.meta.env.BASE_URL}data/`;
+// Includes the site's origin, because the planner worker runs from a blob: URL, which a path
+// alone can't be resolved against. Tests run outside a browser, where there is no location.
+const base = `${globalThis.location?.origin ?? ''}${import.meta.env.BASE_URL}data/`;
 
 async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(base + path);
