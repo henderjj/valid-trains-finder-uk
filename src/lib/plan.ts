@@ -1,4 +1,8 @@
 // Journey search from the page: hands the work to the planner worker.
+// The worker is built into the page's own script (inline). As a separate file, its name changes
+// with an update and the old file is deleted, so a page still open, or opened from the service
+// worker's cache, couldn't start it and every search failed until a reload.
+import PlannerWorker from '../planner.worker.ts?worker&inline';
 import type { PlanRequest, PlanResponse } from '../planner.worker.ts';
 import type { Journey } from './timetable.ts';
 
@@ -8,7 +12,7 @@ const pending = new Map<number, { resolve: (j: Journey[]) => void; reject: (e: E
 
 function getWorker(): Worker {
   if (!worker) {
-    worker = new Worker(new URL('../planner.worker.ts', import.meta.url), { type: 'module' });
+    worker = new PlannerWorker();
     worker.onmessage = (e: MessageEvent<PlanResponse>) => {
       const p = pending.get(e.data.id);
       if (!p) return;
